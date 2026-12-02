@@ -51,19 +51,7 @@ jobs:
           git push
 
       - name: Build the website
-        run: |
-          mkdir -p site
-          cp reports/latest.html site/index.html
-          cp reports/digest_*.html site/
-          {
-            echo "<!DOCTYPE html><html><head><meta charset='utf-8'><title>Past digests</title>"
-            echo "<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem}</style></head><body>"
-            echo "<h1>Past grant digests</h1><p><a href='index.html'>Latest digest</a></p><ul>"
-            for f in $(ls site/digest_*.html | sort -r); do
-              n=$(basename "$f"); echo "<li><a href='$n'>${n#digest_}</a></li>"
-            done
-            echo "</ul></body></html>"
-          } > site/archive.html
+        run: python build_site.py
 
       - uses: actions/upload-pages-artifact@v3
         with:

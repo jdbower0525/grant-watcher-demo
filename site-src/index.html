@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grant Watcher — demo</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --panel: #ffffff; --ink: #1d2320; --muted: #5d6762; --line: #e2e0d8;
+    --accent: #1f6b52; --accent-ink: #ffffff; --accent-soft: #e3f0ea;
+    --warn: #9a5b00; --warn-soft: #fbefd9; --bad: #a23a2c; --bad-soft: #f8e3df;
+    --radius: 10px;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141816; --panel: #1c2220; --ink: #e8ebe9; --muted: #9aa5a0; --line: #2d3532;
+      --accent: #4fb48d; --accent-ink: #0d1411; --accent-soft: #1d3a2f;
+      --warn: #e0a64a; --warn-soft: #3a2e18; --bad: #e57b6c; --bad-soft: #3d221e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 56px; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+  h1 { font-size: 1.9rem; margin: 0; letter-spacing: -0.01em; }
+  .tag { display: inline-block; font-size: .75rem; font-weight: 600; padding: 2px 8px; border-radius: 99px;
+         background: var(--warn-soft); color: var(--warn); vertical-align: middle; margin-left: 8px; }
+  .lede { color: var(--muted); margin: 6px 0 0; max-width: 62ch; }
+  .grid { display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start; }
+  .grid > * { min-width: 0; }
+  @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .panel h2 { font-size: 1rem; margin: 0 0 12px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 20px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+  .stat b { display: block; font-size: 1.6rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .stat span { color: var(--muted); font-size: .85rem; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: var(--accent-ink);
+         font-weight: 600; text-decoration: none; padding: 10px 16px; border-radius: 8px; border: 0; cursor: pointer; font-size: .95rem; }
+  .btn:hover { filter: brightness(1.08); }
+  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); padding: 6px 12px; font-size: .85rem; }
+  .note { color: var(--muted); font-size: .85rem; margin: 10px 0 0; }
+  ol.steps { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: .85rem; }
+  .runs-live { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .runs-live li { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: .85rem; }
+  .pill { font-size: .75rem; font-weight: 600; padding: 1px 8px; border-radius: 99px; white-space: nowrap; }
+  .pill.ok { background: var(--accent-soft); color: var(--accent); }
+  .pill.run { background: var(--warn-soft); color: var(--warn); }
+  .pill.bad { background: var(--bad-soft); color: var(--bad); }
+  .banner { display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--accent-soft); color: var(--ink); font-size: .9rem; }
+  #runs-table { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  th, td { text-align: right; padding: 9px 8px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; white-space: nowrap; }
+  th { font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover { background: var(--accent-soft); }
+  tbody tr.sel { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+  td.zero { color: var(--muted); }
+  .viewer { margin-top: 20px; }
+  .viewer-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+  .viewer-head h2 { margin: 0; }
+  iframe { width: 100%; height: 78vh; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+  .empty { color: var(--muted); padding: 12px 0; }
+  footer { margin-top: 28px; color: var(--muted); font-size: .8rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Grant Watcher <span class="tag">Demo</span></h1>
+      <p class="lede">Checks grant program pages and Grants.gov every morning and writes a digest of what's new.
+        Client names are placeholders; the programs and links are real public opportunities.</p>
+    </div>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="grid">
+    <section class="panel" id="runs">
+      <h2>Past runs</h2>
+      <div id="runs-table"><p class="empty">Loading…</p></div>
+    </section>
+
+    <aside class="panel">
+      <h2>Run it now</h2>
+      <a class="btn" id="run-btn" href="#" target="_blank" rel="noopener">▶ Run on GitHub</a>
+      <ol class="steps">
+        <li>Sign in to GitHub if asked (repository owner only).</li>
+        <li>Click <b>Run workflow</b>, then the green <b>Run workflow</b> button.</li>
+        <li>Come back here. The run takes about 2 minutes and shows below.</li>
+      </ol>
+      <ul class="runs-live" id="live"></ul>
+      <div class="banner" id="banner">A new run just finished. <a href="#" onclick="location.reload();return false;">Reload</a> to see its digest.</div>
+      <p class="note">Runs automatically every day at 7:17 AM Eastern.</p>
+    </aside>
+  </div>
+
+  <section class="viewer" id="viewer" hidden>
+    <div class="viewer-head">
+      <h2 id="viewer-title">Digest</h2>
+      <a class="btn ghost" id="viewer-open" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
+    </div>
+    <iframe id="frame" title="Digest"></iframe>
+  </section>
+
+  <footer>Source and run history: <a id="repo-link" href="#">GitHub repository</a></footer>
+</div>
+
+<script>
+const COLS = [
+  ["New on Grants.gov", "Grants.gov"],
+  ["Watched programs with news", "Watched"],
+  ["Likely new opportunities", "Likely new"],
+  ["Other page changes", "Other changes"],
+  ["Couldn't check", "Couldn't check"],
+];
+let repo = "", workflowFile = "grant-watcher.yml", seenRunIds = null;
+
+function guessRepo() {
+  // <user>.github.io/<repo>/  ->  user/repo
+  const user = location.hostname.split(".")[0];
+  const name = location.pathname.split("/").filter(Boolean)[0];
+  return user && name ? `${user}/${name}` : "";
+}
+
+function fmtShort(iso) {
+  const d = new Date(iso + "T12:00:00");
+  return isNaN(d) ? iso : d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+}
+
+function fmtDate(iso) {
+  const d = new Date(iso + "T12:00:00");
+  return isNaN(d) ? iso : d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+}
+
+function show(run, push) {
+  document.querySelectorAll("tbody tr").forEach(tr => tr.classList.toggle("sel", tr.dataset.date === run.date));
+  const v = document.getElementById("viewer");
+  v.hidden = false;
+  document.getElementById("viewer-title").textContent = "Digest — " + fmtDate(run.date);
+  document.getElementById("viewer-open").href = run.file;
+  document.getElementById("frame").src = run.file;
+  if (push) { history.replaceState(null, "", "#" + run.date); v.scrollIntoView({ behavior: "smooth", block: "start" }); }
+}
+
+function renderRuns(runs) {
+  const box = document.getElementById("runs-table");
+  if (!runs.length) { box.innerHTML = "<p class='empty'>No runs yet. Start one with the button on the right.</p>"; return; }
+  const head = "<tr><th>Date</th>" + COLS.map(c => `<th>${c[1]}</th>`).join("") + "<th></th></tr>";
+  const body = runs.map(r => "<tr data-date='" + r.date + "'><td title='" + fmtDate(r.date) + "'>" + fmtShort(r.date) + "</td>" +
+    COLS.map(c => { const n = r.counts[c[0]] ?? "–"; return `<td class="${n === 0 ? "zero" : ""}">${n}</td>`; }).join("") +
+    `<td><a class="btn ghost" href="${r.file}" target="_blank" rel="noopener" onclick="event.stopPropagation()">↗</a></td></tr>`).join("");
+  box.innerHTML = `<table><thead>${head}</thead><tbody>${body}</tbody></table>`;
+  box.querySelectorAll("tbody tr").forEach((tr, i) => tr.addEventListener("click", () => show(runs[i], true)));
+
+  const latest = runs[0];
+  document.getElementById("stats").innerHTML =
+    `<div class="stat"><b>${fmtShort(latest.date)}</b><span>Latest run${latest.pages_checked ? " · " + latest.pages_checked + " pages" : ""}</span></div>` +
+    COLS.slice(0, 4).map(c => `<div class="stat"><b>${latest.counts[c[0]] ?? "–"}</b><span>${c[0]}</span></div>`).join("");
+
+  const wanted = runs.find(r => r.date === location.hash.slice(1)) || latest;
+  show(wanted, false);
+}
+
+function pill(run) {
+  if (run.status !== "completed") return `<span class="pill run">${run.status.replace("_", " ")}</span>`;
+  return run.conclusion === "success" ? `<span class="pill ok">done</span>` : `<span class="pill bad">${run.conclusion}</span>`;
+}
+
+async function pollRuns() {
+  if (!repo) return;
+  const live = document.getElementById("live");
+  try {
+    const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${workflowFile}/runs?per_page=5`);
+    if (!r.ok) throw new Error(r.status);
+    const runs = (await r.json()).workflow_runs || [];
+    live.innerHTML = runs.map(run => {
+      const t = new Date(run.created_at).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+      const how = run.event === "schedule" ? "scheduled" : "manual";
+      return `<li><a href="${run.html_url}" target="_blank" rel="noopener">${t}</a> <span>${how} ${pill(run)}</span></li>`;
+    }).join("") || "<li>No runs yet.</li>";
+    const done = new Set(runs.filter(x => x.status === "completed").map(x => x.id));
+    if (seenRunIds && [...done].some(id => !seenRunIds.has(id))) document.getElementById("banner").style.display = "block";
+    seenRunIds = seenRunIds || done;
+    const active = runs.some(x => x.status !== "completed");
+    setTimeout(pollRuns, active ? 15000 : 60000);
+  } catch (e) {
+    live.innerHTML = "<li>Live run status isn't available right now.</li>";
+    setTimeout(pollRuns, 120000);
+  }
+}
+
+(async function init() {
+  let manifest = { runs: [] };
+  try { manifest = await (await fetch("runs.json", { cache: "no-store" })).json(); } catch (e) {}
+  repo = manifest.repository || guessRepo();
+  workflowFile = manifest.workflow_file || workflowFile;
+  if (repo) {
+    document.getElementById("run-btn").href = `https://github.com/${repo}/actions/workflows/${workflowFile}`;
+    document.getElementById("repo-link").href = `https://github.com/${repo}`;
+  }
+  renderRuns(manifest.runs || []);
+  pollRuns();
+})();
+</script>
+</body>
+</html>

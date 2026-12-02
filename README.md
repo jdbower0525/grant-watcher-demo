@@ -6,9 +6,10 @@ morning, then publishes a one-page digest of what's new.
 **The client names in this demo are placeholders (Client A–F).** The programs and links are
 real, public funding opportunities.
 
-- **Latest digest:** the GitHub Pages site for this repository
-  (`https://<your-username>.github.io/<repository-name>/`)
-- **Past digests:** `archive.html` on the same site
+- **Website:** the GitHub Pages site for this repository
+  (`https://<your-username>.github.io/<repository-name>/`). It lists every past run with its
+  headline numbers, opens any digest in the page, and shows live run status with a link to
+  start a new run on GitHub.
 
 ## How it works
 
@@ -21,6 +22,11 @@ once a day. The script:
    `config.json`). This is for agency websites that block automated visits.
 4. Compares each page with the copy saved on the previous run and flags changes that mention
    deadlines, RFPs, new fiscal years and so on.
+
+`build_site.py` builds the website from `site-src/` (the landing page) and `reports/`
+(every digest). It also writes `runs.json`, the list of runs the landing page reads.
+Changes to the landing page are published by `.github/workflows/publish-site.yml`
+without running the watcher.
 
 The `state` folder is the script's memory between runs. The workflow commits it back to the
 repository after each run. `reports` holds every digest.
