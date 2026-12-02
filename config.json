@@ -1,0 +1,122 @@
+{
+  "_readme": "Settings for grant_watcher.py. Keys starting with _ are notes and are ignored.",
+
+  "spreadsheet": "Demo_Grant_Opportunity_Tracking.xlsx",
+  "sheet": "Master All Opportunities",
+  "link_column": "Program Details / Link",
+  "program_column": "Agency and Program",
+  "client_column": "Client",
+
+  "_extra_urls": "Pages to watch that aren't in the spreadsheet. The Texas agencies are watched for Client F.",
+  "extra_urls": [
+    {"url": "https://www.twc.texas.gov/agency/funding-opportunities/grant-opportunities", "label": "Texas Workforce Commission (TWC) grant opportunities", "client": "Client F"},
+    {"url": "https://egrants.gov.texas.gov/fundingopp", "label": "Office of the Governor (OOG) eGrants funding opportunities", "client": "Client F"},
+    {"url": "https://gov.texas.gov/organization/twic/wagner_peyser_7b_program", "label": "Governor's Office / TWIC Texas Talent Connection Grant", "client": "Client F"},
+    {"url": "https://space.texas.gov/grants", "label": "Texas Space Commission SEARF grants", "client": "Client F"},
+    {"url": "https://www.highered.texas.gov/grants/", "label": "THECB grants listing", "client": "Client F"}
+  ],
+
+  "_url_replacements": "Swap a link from the spreadsheet for a better page to watch, e.g. a foundation homepage for its grants page. Format: \"old url\": \"new url\".",
+  "url_replacements": {},
+
+  "_skip_urls": "Links in the spreadsheet you don't want checked (e.g. consultant training pages).",
+  "skip_urls": [
+    "https://jm-aq.com/services/capacity-building-training/"
+  ],
+
+  "_program_watch": "Programs tracked by Assistance Listing (ALN/CFDA) number through the Grants.gov API, for agency pages that block automated visits. 'replaces_url' stops checking that page, since the ALN watch covers it. Find a program's ALN on its Grants.gov or SAM.gov listing. Grants.gov files ED programs under the base number (84.116 covers RPED, Basic Needs and Open Textbook), so 'match' (a regular expression on the notice title and number) picks out the one program.",
+  "program_watch": [
+    {"aln": "93.178", "label": "HRSA Nursing Workforce Diversity (NWD)", "client": "Client B", "replaces_url": "https://bhw.hrsa.gov/programs/nursing-workforce-diversity-nwd"},
+    {"aln": "93.359", "label": "HRSA NEPQR-Transition to Practice (NEPQR-TPP)", "match": "transition to practice|TPP", "client": "Client C", "replaces_url": "https://bhw.hrsa.gov/programs/nurse-education-practice-quality-retention-transition-to-practice-program-nepqr-tpp"},
+    {"aln": "93.925", "label": "HRSA Scholarships for Disadvantaged Students (SDS)", "client": "Client A, Client E", "replaces_url": "https://www.hrsa.gov/grants/find-funding/HRSA-25-076"},
+    {"aln": "84.031", "label": "ED Title III Part A Strengthening Institutions (SIP)", "match": "strengthening institutions|84\\.?031A", "client": "Client A, Client D", "replaces_url": "https://www.ed.gov/grants-and-programs/grants-higher-education/improvement-of-postsecondary-education/title-iii-part-programs-strengthening-institutions"},
+    {"aln": "84.031", "label": "ED HSI STEM and Articulation", "match": "hispanic.serving.*(STEM|science)|84\\.?031C", "client": "Client B, Client D", "replaces_url": "https://www.ed.gov/grants-and-programs/grants-special-populations/grants-hispanic-students/hispanic-serving-institutions-science-technology-engineering-or-mathematics-and-articulation-programs"},
+    {"aln": "84.116", "label": "ED Basic Needs for Postsecondary Students", "match": "basic needs|84\\.?116N", "client": "Client A, Client B", "replaces_url": "https://www.ed.gov/grants-and-programs/grants-higher-education/improvement-of-postsecondary-education/basic-needs-postsecondary-students-program"},
+    {"aln": "84.116", "label": "ED Rural Postsecondary & Economic Development (RPED)", "match": "rural postsecondary|RPED|84\\.?116W", "client": "", "replaces_url": "https://www.ed.gov/grants-and-programs/grants-higher-education/improvement-of-postsecondary-education/rural-postsecondary-economic-development-rped-program"},
+    {"aln": "84.116", "label": "ED Open Textbook Pilot", "match": "open textbook|84\\.?116T", "client": "Client A", "replaces_url": "https://www.ed.gov/grants-and-programs/grants-higher-education/improvement-of-postsecondary-education/open-textbooks-pilot-program"},
+    {"aln": "84.047", "label": "ED TRIO Upward Bound (UB)", "match": "upward bound|84\\.?047A", "client": "Client A, Client C, Client D, Client E", "replaces_url": ["https://www.ed.gov/grants-and-programs/grants-higher-education/federal-trio-programs/upward-bound-program-84047a", "https://www.ed.gov/grants-and-programs/grants-higher-education/federal-trio-programs/upward-bound-program"]},
+    {"aln": "84.066", "label": "ED TRIO Educational Opportunity Centers (EOC)", "client": "Client A", "replaces_url": "https://www.ed.gov/grants-and-programs/grants-higher-education/federal-trio-programs/educational-opportunity-centers-84066a"},
+    {"aln": "84.335", "label": "ED Child Care Access Means Parents in School (CCAMPIS)", "client": "Client A", "replaces_url": "https://www.ed.gov/grants-and-programs/grants-special-populations/grants-economically-disadvantaged-students/child-care-access-means-parents-school-program-84335a"},
+    {"aln": "16.525", "label": "DOJ OVW Campus Program", "client": "Client B", "replaces_url": "https://www.justice.gov/ovw/campus-program"},
+    {"aln": "11.307", "label": "EDA Economic Adjustment Assistance / PWEAA (incl. AI Upskill)", "client": "Client A, Client D, Client E", "replaces_url": ["https://www.eda.gov/funding/programs/economic-adjustment-assistance", "https://www.eda.gov/ai-upskill"]},
+    {"aln": "97.008", "label": "FEMA Nonprofit Security Grant Program (NSGP)", "client": "Client A, Client C, Client D, Client E", "replaces_url": "https://www.fema.gov/grants/preparedness/nonprofit-security"},
+    {"aln": "10.855", "label": "USDA Distance Learning & Telemedicine (DLT)", "client": "Client D, Client E", "replaces_url": ["https://www.rd.usda.gov/programs-services/distance-learning-telemedicine-grants", "https://www.rd.usda.gov/programs-services/telecommunications-programs/distance-learning-telemedicine-grants"]}
+  ],
+
+  "drop_homepage_when_deeper_page_exists": true,
+
+  "grants_gov": {
+    "enabled": true,
+    "_keywords": "Each keyword is a separate Grants.gov search. Results are merged and de-duplicated.",
+    "keywords": [
+      "postsecondary",
+      "higher education",
+      "institutions of higher education",
+      "college students",
+      "community college",
+      "Hispanic-serving",
+      "minority-serving",
+      "undergraduate STEM",
+      "STEM education",
+      "nursing workforce",
+      "nurse education",
+      "health professions",
+      "workforce development",
+      "apprenticeship",
+      "teacher preparation",
+      "scholarships",
+      "student success",
+      "basic needs",
+      "child care access",
+      "TRIO",
+      "campus",
+      "cybersecurity education",
+      "distance learning",
+      "humanities",
+      "arts projects",
+      "nonprofit security",
+      "economic development"
+    ],
+    "_agency_prefixes": "Keep only results from these agencies (first part of the Grants.gov agency code). Leave the list empty to keep all agencies.",
+    "agency_prefixes": ["ED", "NSF", "HHS", "USDOJ", "DHS", "DOC", "NEA", "NEH", "USDA", "DOL", "IMLS", "NASA"],
+    "statuses": "forecasted|posted",
+    "eligibilities": "",
+    "rows_per_keyword": 100,
+    "first_run_recent_days": 21
+  },
+
+  "_alert_keywords": "A changed page whose new text contains any of these is flagged as a likely new opportunity.",
+  "alert_keywords": [
+    "deadline", "due date", "due by", "apply", "application", "applications", "RFP", "RFA", "NOFO", "request for proposals",
+    "request for applications", "call for", "letter of inquiry", "LOI", "now open", "now accepting", "accepting",
+    "open for", "funding opportunity", "notice of funding", "solicitation", "forecast", "FY27", "FY28", "FY 2027",
+    "FY 2028", "2027", "webinar", "eligib", "award ceiling", "submission"
+  ],
+
+  "_ignore_line_patterns": "Lines matching these regular expressions are ignored when comparing pages (dates, counters and other noise).",
+  "ignore_line_patterns": [
+    "copyright|©|all rights reserved",
+    "last (updated|modified|reviewed)",
+    "^skip to",
+    "^(share|print|email|tweet|back to top)$",
+    "cookie",
+    "^\\d{1,2}:\\d{2}\\s*(am|pm)?$",
+    "^(mon|tue|wed|thu|fri|sat|sun)[a-z]*,? [a-z]+ \\d{1,2},? \\d{4}$",
+    "you need to enable javascript",
+    "an official website of the united states government",
+    "here's how you know"
+  ],
+
+  "_email": "Used when the script runs with --email (the daily scheduled run does). 'from' must be the Gmail account the app password belongs to. 'to' can list several addresses separated by commas.",
+  "email": {
+    "_to_from": "Left blank on purpose: this repository is public. The addresses come from the GitHub secrets GRANT_WATCHER_EMAIL_TO and GRANT_WATCHER_EMAIL_FROM.",
+    "to": "",
+    "from": "",
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 465
+  },
+
+  "max_diff_lines_shown": 12,
+  "timeout_seconds": 30,
+  "parallel_requests": 6
+}

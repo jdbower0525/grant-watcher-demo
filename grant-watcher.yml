@@ -1,0 +1,73 @@
+name: Grant Watcher
+
+on:
+  schedule:
+    # Every day at 12:17 UTC = 7:17 AM Eastern in winter (8:17 AM in summer).
+    # GitHub can start scheduled runs a few minutes late.
+    - cron: "17 12 * * *"
+  workflow_dispatch:   # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write      # save state/ and reports/ back to the repository
+  pages: write         # publish the digest with GitHub Pages
+  id-token: write
+
+concurrency:
+  group: grant-watcher
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run the grant watcher
+        env:
+          GRANT_WATCHER_EMAIL_PASSWORD: ${{ secrets.GRANT_WATCHER_EMAIL_PASSWORD }}
+          GRANT_WATCHER_EMAIL_TO: ${{ secrets.GRANT_WATCHER_EMAIL_TO }}
+          GRANT_WATCHER_EMAIL_FROM: ${{ secrets.GRANT_WATCHER_EMAIL_FROM }}
+        run: |
+          # Email the digest only when the email secrets have been added.
+          if [ -n "$GRANT_WATCHER_EMAIL_PASSWORD" ] && [ -n "$GRANT_WATCHER_EMAIL_TO" ]; then
+            python grant_watcher.py --email
+          else
+            python grant_watcher.py
+          fi
+
+      - name: Save what was seen today
+        run: |
+          git config user.name "grant-watcher-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state reports
+          git commit -m "Daily run $(date -u +%Y-%m-%d)" || echo "Nothing new to save"
+          git push
+
+      - name: Build the website
+        run: |
+          mkdir -p site
+          cp reports/latest.html site/index.html
+          cp reports/digest_*.html site/
+          {
+            echo "<!DOCTYPE html><html><head><meta charset='utf-8'><title>Past digests</title>"
+            echo "<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem}</style></head><body>"
+            echo "<h1>Past grant digests</h1><p><a href='index.html'>Latest digest</a></p><ul>"
+            for f in $(ls site/digest_*.html | sort -r); do
+              n=$(basename "$f"); echo "<li><a href='$n'>${n#digest_}</a></li>"
+            done
+            echo "</ul></body></html>"
+          } > site/archive.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
