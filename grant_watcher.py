@@ -595,31 +595,36 @@ SORT_JS = """
 <script>
 document.querySelectorAll('table.sortable').forEach(function (table) {
   var headers = table.querySelectorAll('thead th');
+  function sortBy(th, col, dir) {
+    headers.forEach(function (h) { h.classList.remove('asc', 'desc'); });
+    th.classList.add(dir);
+    var body = table.tBodies[0];
+    var rows = Array.prototype.slice.call(body.rows);
+    function key(row) {
+      var cell = row.cells[col];
+      var v = cell.dataset.sort !== undefined ? cell.dataset.sort : cell.textContent;
+      return v.trim().toLowerCase();
+    }
+    rows.sort(function (a, b) {
+      var x = key(a), y = key(b);
+      if (!x && !y) return 0;
+      if (!x) return 1;
+      if (!y) return -1;
+      var c = x.localeCompare(y, undefined, {numeric: true});
+      return dir === 'asc' ? c : -c;
+    });
+    rows.forEach(function (r) { body.appendChild(r); });
+  }
   headers.forEach(function (th, col) {
     th.title = 'Click to sort';
     th.addEventListener('click', function () {
       var type = th.dataset.type || 'text';
       var firstDir = type === 'date' ? 'desc' : 'asc';
       var dir = th.classList.contains(firstDir) ? (firstDir === 'asc' ? 'desc' : 'asc') : firstDir;
-      headers.forEach(function (h) { h.classList.remove('asc', 'desc'); });
-      th.classList.add(dir);
-      var body = table.tBodies[0];
-      var rows = Array.prototype.slice.call(body.rows);
-      function key(row) {
-        var cell = row.cells[col];
-        var v = cell.dataset.sort !== undefined ? cell.dataset.sort : cell.textContent;
-        return v.trim().toLowerCase();
-      }
-      rows.sort(function (a, b) {
-        var x = key(a), y = key(b);
-        if (!x && !y) return 0;
-        if (!x) return 1;
-        if (!y) return -1;
-        var c = x.localeCompare(y, undefined, {numeric: true});
-        return dir === 'asc' ? c : -c;
-      });
-      rows.forEach(function (r) { body.appendChild(r); });
+      sortBy(th, col, dir);
     });
+    // A column marked data-default-sort is sorted that way when the page opens.
+    if (th.dataset.defaultSort) sortBy(th, col, th.dataset.defaultSort);
   });
 });
 </script>
@@ -680,7 +685,7 @@ def build_report(gg, pages, sources, no_link, cfg, run_started, pw=None):
         else:
             out.append("<p class='meta'>Click a column heading to sort.</p>"
                        "<table class='sortable'><thead><tr><th>Opportunity</th><th>Agency</th>"
-                       "<th>Status</th><th data-type='date'>Posted</th>"
+                       "<th>Status</th><th data-type='date' data-default-sort='desc' class='desc'>Posted</th>"
                        "<th data-type='date'>Closes</th><th>Matched</th></tr></thead><tbody>")
             for o in gg["new"]:
                 out.append(f"<tr><td data-sort='{esc(o['title'])}'>"
