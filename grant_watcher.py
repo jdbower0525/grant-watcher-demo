@@ -32,12 +32,14 @@ import sys
 import time
 import traceback
 import urllib.error
+import urllib.parse
 import urllib.request
 import webbrowser
 import xml.etree.ElementTree as ET
 import zipfile
 import zlib
 from email.message import EmailMessage
+from http.cookiejar import CookieJar
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse, urlunparse
@@ -393,6 +395,142 @@ def check_program_watch(cfg, state):
     return results
 
 
+# --------------------------------------------------------------------------
+# State grant listings (statewide portals with many agencies' grants)
+# --------------------------------------------------------------------------
+ESBD_API = ("https://www.txsmartbuy.gov/app/extensions/CPA/CPAMain/1.0.0/services/"
+            "ESBD.Service.ss?c=852252&n=2")
+
+
+def _esbd_items(src, cfg):
+    """Texas Electronic State Business Daily - grant opportunities. The page is a
+    JavaScript app; its data comes from this JSON service (24 records per page)."""
+    items, page, total = [], 1, None
+    while total is None or len(items) < total:
+        body = json.dumps({"urlRoot": "esbd-grants", "page": page}).encode()
+        text, _, _ = http(ESBD_API, data=body, timeout=cfg.get("timeout_seconds", 30),
+                          headers={"Content-Type": "application/json", "Accept": "application/json"})
+        data = json.loads(text)
+        lines = data.get("lines") or []
+        total = int(data.get("totalRecordsFound") or 0)
+        for g in lines:
+            num = g.get("grantNumber") or g.get("internalid")
+            items.append({"id": str(g.get("internalid") or num), "number": num,
+                          "title": g.get("grantTitle", ""), "agency": g.get("agencyName", ""),
+                          "status": g.get("statusText", ""), "posted": g.get("postDate", ""),
+                          "due": g.get("applicationDeadline", ""),
+                          "url": f"https://www.txsmartbuy.gov/esbd-grants/{urllib.parse.quote(str(num))}"})
+        if not lines or page > 40:
+            break
+        page += 1
+        time.sleep(0.3)
+    return items
+
+
+NYSFS_PUBLIC = "https://esupplier.sfs.ny.gov/psp/fscm/SUPPLIER/ERP/c/NY_SUPPUB_FL.AUC_RESP_INQ_AUC.GBL"
+NYSFS_GRID = "https://esupplier.sfs.ny.gov/psc/fscm/SUPPLIER/ERP/c/NY_SUPPUB_FL.AUC_RESP_INQ_AUC.GBL"
+NYSFS_FIELDS = {"id": "AUC_ID_COL$span$", "agency": "NY_AUC_INQ1_WRK_BUSINESS_UNIT$",
+                "title": "AUC_NAME_LNK$", "status": "NY_AUC_INQ1_WRK_NY_GG_PORT_STATUS$",
+                "eligibility": "NY_AUC_INQ1_WRK_FIELDLIST$", "posted": "RESP_INQA1_WK_AUC_DTTM_PREVIEW$",
+                "due": "RESP_INQA1_WK_AUC_DTTM_FINISH$"}
+
+
+def _nysfs_items(src, cfg):
+    """New York SFS Vendor Portal - Search for Grant Opportunities. A public
+    PeopleSoft page; it only needs the session cookies a browser gets on its
+    first visit (no sign-in)."""
+    jar = CookieJar()
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    hdrs = {"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml",
+            "Accept-Language": "en-US,en;q=0.9"}
+    page = ""
+    for url in (NYSFS_PUBLIC, NYSFS_GRID, NYSFS_GRID):
+        with opener.open(urllib.request.Request(url, headers=hdrs),
+                         timeout=cfg.get("timeout_seconds", 30)) as r:
+            page = r.read().decode("utf-8", "replace")
+        if "AUC_ID_COL$span$0" in page:
+            break
+    if "AUC_ID_COL$span$0" not in page:
+        raise RuntimeError("New York SFS returned no grant table (session or layout changed)")
+
+    def field(prefix, n):
+        m = re.search(r"id=['\"]" + re.escape(prefix + str(n)) + r"['\"][^>]*>(.*?)</(?:span|a)>", page, re.S)
+        return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", m.group(1)))).strip() if m else ""
+
+    items, n = [], 0
+    while f"AUC_ID_COL$span${n}" in page:
+        it = {k: field(v, n) for k, v in NYSFS_FIELDS.items()}
+        for k in ("posted", "due"):
+            m = re.search(r"\d{1,2}/\d{1,2}/\d{2,4}", it[k])
+            it[k] = m.group(0) if m else ""
+        it["number"] = it["id"]
+        it["url"] = src.get("url") or NYSFS_PUBLIC
+        items.append(it)
+        n += 1
+    return items
+
+
+LISTING_TYPES = {"esbd": _esbd_items, "nysfs": _nysfs_items}
+LISTING_LIVE = re.compile(r"posted|available|anticipated|open|advertised", re.I)
+LISTING_DONE = re.compile(r"expired|closed|cancel|award|archiv", re.I)  # not news when a posting ends
+
+
+def check_state_listings(cfg, state):
+    """New and changed postings on statewide grant portals (config: state_listings)."""
+    srcs = cfg.get("state_listings", [])
+    if not srcs:
+        return None
+    seen_all = state.setdefault("state_listings", {})
+    recent = cfg.get("grants_gov", {}).get("first_run_recent_days", 21)
+    cutoff = dt.date.today() - dt.timedelta(days=recent)
+    results = []
+    for src in srcs:
+        key = src.get("type", "") + "|" + src.get("url", "")
+        res = {"label": src.get("label", key), "client": src.get("client", ""), "url": src.get("url", ""),
+               "new": [], "changed": [], "total": 0, "error": None, "first_run": key not in seen_all}
+        fn = LISTING_TYPES.get(src.get("type"))
+        try:
+            if not fn:
+                raise ValueError(f"unknown listing type {src.get('type')!r}")
+            items = fn(src, cfg)
+        except Exception as e:  # noqa: BLE001
+            res["error"] = str(e)[:200]
+            results.append(res)
+            continue
+        prev = seen_all.get(key, {})
+        cur = {}
+        for it in items:
+            cur[it["id"]] = {"status": it["status"], "due": it["due"], "title": it["title"]}
+            old = prev.get(it["id"])
+            if res["first_run"]:
+                d = _parse_date(it["posted"]) or _parse_date_short(it["posted"])
+                if LISTING_LIVE.search(it["status"]) and d and d >= cutoff:
+                    res["new"].append(it)
+            elif old is None:
+                res["new"].append(it)
+            elif old.get("status") != it["status"] and not LISTING_DONE.search(it["status"]):
+                res["changed"].append(dict(it, change=f"{old.get('status')} → {it['status']}"))
+            elif old.get("due") != it["due"] and it["due"]:
+                res["changed"].append(dict(it, change=f"deadline {old.get('due') or '?'} → {it['due']}"))
+        # Keep IDs that dropped out of the listing, so a re-post isn't reported as new.
+        for oid, old in prev.items():
+            cur.setdefault(oid, old)
+        seen_all[key] = cur
+        res["total"] = len(items)
+        sort_key = lambda v: _parse_date(v["posted"]) or _parse_date_short(v["posted"]) or dt.date.min  # noqa: E731
+        res["new"].sort(key=sort_key, reverse=True)
+        results.append(res)
+    return results
+
+
+def _parse_date_short(s):
+    """m/d/yy, as New York SFS writes dates."""
+    try:
+        return dt.datetime.strptime((s or "").strip(), "%m/%d/%y").date()
+    except ValueError:
+        return None
+
+
 def _parse_date(s):
     for fmt in ("%m/%d/%Y", "%Y-%m-%d", "%b %d, %Y"):
         try:
@@ -512,6 +650,7 @@ def _flatten(obj, prefix=""):
     return out
 
 
+GG_INDEX_RE = re.compile(r"\.\d+\.")  # list positions, e.g. applicantTypes.3.desc
 GG_DETAIL_RE = re.compile(r"grants\.gov/(?:search-results-detail|view-opportunity\.html\?oppId=)/?(\d+)", re.I)
 
 
@@ -525,7 +664,8 @@ def fetch_lines(url, cfg):
                           headers={"Content-Type": "application/json", "Accept": "application/json"})
         data = json.loads(text).get("data", {})
         noisy = re.compile(r"(\.id|Id|\.modDate|lastUpdated|\.createdDate|userId|attachment)", re.I)
-        return [l for l in _flatten(data) if not noisy.search(l.split(":")[0])], url
+        lines = [GG_INDEX_RE.sub(".", l) for l in _flatten(data) if not noisy.search(l.split(":")[0])]
+        return sorted(set(lines)), url
     text, ctype, final_url = http(url, timeout=cfg.get("timeout_seconds", 30))
     if "pdf" in ctype.lower():
         return [f"[PDF] fingerprint {hashlib.sha1(text.encode('utf-8', 'replace')).hexdigest()}"], final_url
@@ -557,6 +697,8 @@ def check_page(url, cfg):
     if old is None:
         return {"url": url, "status": "baseline", "line_count": len(lines)}
     old_lines = old.get("lines", [])
+    if GG_DETAIL_RE.search(url):  # snapshots saved before list order was ignored
+        old_lines = sorted({GG_INDEX_RE.sub(".", l) for l in old_lines})
     old_set, new_set = set(old_lines), set(lines)
     added = [l for l in lines if l not in old_set]
     removed = [l for l in old_lines if l not in new_set]
@@ -565,9 +707,17 @@ def check_page(url, cfg):
     kw = cfg.get("alert_keywords", [])
     kw_re = re.compile("|".join(re.escape(k) for k in kw), re.I) if kw else None
     hits = [l for l in added if kw_re and kw_re.search(l)]
+    opened = [l for l in added if OPENED_RE.search(l) and not CLOSED_RE.search(l)]
     ratio = difflib.SequenceMatcher(None, old_lines, lines).ratio()
     return {"url": url, "status": "changed", "added": added, "removed": removed,
-            "keyword_hits": hits, "similarity": round(ratio, 3)}
+            "keyword_hits": hits, "opened": opened, "similarity": round(ratio, 3)}
+
+
+# Added lines like "TexTreasures Grant - APPLICATIONS OPEN" or "Now accepting applications".
+OPENED_RE = re.compile(r"\b(applications?\s+(?:are\s+)?(?:now\s+)?open|now\s+open|open\s+for\s+applications|"
+                       r"now\s+accepting|accepting\s+(?:applications|proposals)|application\s+(?:period|window)\s+"
+                       r"(?:is\s+)?(?:now\s+)?open|(?:rfp|rfa|nofo|solicitation)\s+(?:is\s+)?(?:now\s+)?(?:open|released|available))\b", re.I)
+CLOSED_RE = re.compile(r"\b(closed|not\s+(?:currently\s+)?accepting|no\s+longer)\b", re.I)
 
 
 # --------------------------------------------------------------------------
@@ -645,7 +795,7 @@ def _kw_summary(kws, n=4):
     return ", ".join(kws[:n]) + (f" +{len(kws) - n} more" if len(kws) > n else "")
 
 
-def build_report(gg, pages, sources, no_link, cfg, run_started, pw=None):
+def build_report(gg, pages, sources, no_link, cfg, run_started, pw=None, sl=None):
     today = dt.date.today()
     changed = [p for p in pages if p["status"] == "changed"]
     hot = [p for p in changed if p["keyword_hits"]]
@@ -653,6 +803,8 @@ def build_report(gg, pages, sources, no_link, cfg, run_started, pw=None):
     errors = [p for p in pages if p["status"] == "error"]
     baseline = [p for p in pages if p["status"] == "baseline"]
     max_lines = cfg.get("max_diff_lines_shown", 12)
+    opened = [p for p in changed if p.get("opened")]
+    n_state = sum(len(r["new"]) + len(r["changed"]) for r in (sl or []))
 
     def tags(url):
         s = sources.get(url, {})
@@ -666,11 +818,23 @@ def build_report(gg, pages, sources, no_link, cfg, run_started, pw=None):
            f"<div class='meta'>Run took {int(time.time() - run_started)}s &middot; "
            f"{len(pages)} pages checked &middot; source: {esc(cfg['spreadsheet'])}</div>"]
     out.append("<p class='summary'>"
+               f"<span>Applications just opened: {len(opened)}</span>"
                f"<span>New on Grants.gov: {len(gg['new']) if gg else 0}</span>"
+               f"<span>New state postings: {n_state}</span>"
                f"<span>Watched programs with news: {sum(1 for w in (pw or []) if w['alerts'])}</span>"
                f"<span>Likely new opportunities: {len(hot)}</span>"
                f"<span>Other page changes: {len(warm)}</span>"
                f"<span>Couldn't check: {len(errors)}</span></p>")
+
+    # Applications that just opened on a watched page - the most actionable news
+    if opened:
+        out.append("<h2>Applications just opened</h2>"
+                   "<p class='meta'>Watched pages that now say applications are open.</p>")
+        for p in opened:
+            t, progs = tags(p["url"])
+            items = "".join(f"<li class='hit'>{esc(l)}</li>" for l in p["opened"][:max_lines])
+            out.append(f"<div class='card hot'><b>{esc(progs or p['url'])}</b> {t}<br>"
+                       f"<a href='{esc(p['url'])}'>{esc(p['url'])}</a><ul class='diff'>{items}</ul></div>")
 
     # Grants.gov
     if gg is not None:
@@ -722,6 +886,36 @@ def build_report(gg, pages, sources, no_link, cfg, run_started, pw=None):
                 lines.append("<li class='meta'>No forecasted or open notice right now.</li>")
             cls = "hot" if w["alerts"] else "warm"
             out.append(f"<div class='card {cls}'>{head}<ul class='diff'>{''.join(lines)}</ul></div>")
+
+    # Statewide grant portals
+    if sl:
+        out.append("<h2>New state grant postings</h2>")
+        for r in sl:
+            client = f" <span class='tag'>{esc(r['client'])}</span>" if r["client"] else ""
+            head = (f"<h3 style='font-size:15px;margin:18px 0 4px'>{esc(r['label'])}{client}</h3>"
+                    f"<div class='meta'><a href='{esc(r['url'])}'>{esc(r['url'])}</a>")
+            if r["error"]:
+                out.append(head + f" &middot; couldn't check: {esc(r['error'])}</div>")
+                continue
+            note = (f" &middot; first run: showing postings from the last "
+                    f"{cfg.get('grants_gov', {}).get('first_run_recent_days', 21)} days; "
+                    f"{r['total']} on file" if r["first_run"] else f" &middot; {r['total']} listed")
+            out.append(head + note + "</div>")
+            rows = [(it, "New") for it in r["new"]] + [(it, it["change"]) for it in r["changed"]]
+            if not rows:
+                out.append("<p>Nothing new since the last run.</p>")
+                continue
+            out.append("<table class='sortable'><thead><tr><th>Opportunity</th><th>Agency</th>"
+                       "<th>Status</th><th data-type='date' data-default-sort='desc' class='desc'>Posted</th>"
+                       "<th data-type='date'>Deadline</th><th>What's new</th></tr></thead><tbody>")
+            for it, what in rows:
+                pd = _parse_date(it["posted"]) or _parse_date_short(it["posted"])
+                dd = _parse_date(it["due"]) or _parse_date_short(it["due"])
+                out.append(f"<tr><td data-sort='{esc(it['title'])}'><a href='{esc(it['url'])}'>{esc(it['title'])}</a>"
+                           f"<br><span class='meta'>{esc(it['number'])}</span></td><td>{esc(it['agency'])}</td>"
+                           f"<td>{esc(it['status'])}</td><td data-sort='{pd or ''}'>{esc(it['posted'])}</td>"
+                           f"<td data-sort='{dd or ''}'>{esc(it['due'] or '—')}</td><td>{esc(what)}</td></tr>")
+            out.append("</tbody></table>")
 
     def card(p, cls):
         t, progs = tags(p["url"])
@@ -909,6 +1103,14 @@ def run(args):
         if pw:
             print(f"  {sum(1 for w in pw if w['alerts'])} watched program(s) with news")
 
+    sl = None
+    if not args.skip_grants_gov:
+        print("Checking state grant portals ...")
+        sl = check_state_listings(cfg, state)
+        for r in sl or []:
+            print(f"  {r['label']}: " + (f"error {r['error']}" if r["error"] else
+                                         f"{len(r['new'])} new, {len(r['changed'])} changed, {r['total']} listed"))
+
     pages = []
     if not args.skip_pages:
         print(f"Checking {len(sources)} pages ...")
@@ -922,7 +1124,7 @@ def run(args):
     state["last_run"] = dt.datetime.now().isoformat(timespec="seconds")
     state_file.write_text(json.dumps(state, indent=1), encoding="utf-8")
 
-    report = build_report(gg, pages, sources, no_link, cfg, started, pw)
+    report = build_report(gg, pages, sources, no_link, cfg, started, pw, sl)
     out = REPORTS / f"digest_{dt.date.today():%Y-%m-%d}.html"
     out.write_text(report, encoding="utf-8")
     (REPORTS / "latest.html").write_text(report, encoding="utf-8")
@@ -933,7 +1135,9 @@ def run(args):
         n_hot = sum(1 for p in changed if p["keyword_hits"])
         n_err = sum(1 for p in pages if p["status"] == "error")
         n_pw = sum(1 for w in (pw or []) if w["alerts"])
-        bits = [f"{n_new} new on Grants.gov", f"{n_pw} watched program(s) with news", f"{n_hot} likely new opportunit{'y' if n_hot == 1 else 'ies'}",
+        n_open = sum(1 for p in changed if p.get("opened"))
+        n_sl = sum(len(r["new"]) + len(r["changed"]) for r in (sl or []))
+        bits = ([f"{n_open} just opened"] if n_open else []) + [f"{n_new} new on Grants.gov", f"{n_sl} new state posting{'' if n_sl == 1 else 's'}", f"{n_pw} watched program(s) with news", f"{n_hot} likely new opportunit{'y' if n_hot == 1 else 'ies'}",
                 f"{len(changed) - n_hot} other change{'' if len(changed) - n_hot == 1 else 's'}"]
         subject = f"Grant digest {dt.date.today():%b %d}: " + ", ".join(bits)
         text = (f"Grant digest for {dt.date.today():%A, %B %d, %Y}\n" + "\n".join(bits) +

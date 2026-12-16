@@ -9,6 +9,7 @@
 
   "_extra_urls": "Pages to watch that aren't in the spreadsheet. The Texas agencies are watched for Client F.",
   "extra_urls": [
+    {"url": "https://www.kansascommerce.gov/grantscalendar/", "label": "Kansas Department of Commerce grants calendar", "client": "Client E"},
     {"url": "https://www.twc.texas.gov/agency/funding-opportunities/grant-opportunities", "label": "Texas Workforce Commission (TWC) grant opportunities", "client": "Client F"},
     {"url": "https://egrants.gov.texas.gov/fundingopp", "label": "Office of the Governor (OOG) eGrants funding opportunities", "client": "Client F"},
     {"url": "https://gov.texas.gov/organization/twic/wagner_peyser_7b_program", "label": "Governor's Office / TWIC Texas Talent Connection Grant", "client": "Client F"},
@@ -22,6 +23,14 @@
   "_skip_urls": "Links in the spreadsheet you don't want checked (e.g. consultant training pages).",
   "skip_urls": [
     "https://jm-aq.com/services/capacity-building-training/"
+  ],
+
+  "_state_listings": "Statewide grant portals that list many state agencies' grants. type 'esbd' = Texas Electronic State Business Daily (grant opportunities); type 'nysfs' = New York SFS Vendor Portal grant search. New postings, status changes and deadline changes are reported.",
+  "state_listings": [
+    {"type": "esbd", "label": "Texas ESBD grant opportunities (all state agencies)", "client": "Client D, Client F",
+     "url": "https://www.txsmartbuy.gov/esbd-grants"},
+    {"type": "nysfs", "label": "New York SFS grant opportunities (all state agencies)", "client": "Client B, Client C",
+     "url": "https://esupplier.sfs.ny.gov/psp/fscm/SUPPLIER/ERP/c/NY_SUPPUB_FL.AUC_RESP_INQ_AUC.GBL"}
   ],
 
   "_program_watch": "Programs tracked by Assistance Listing (ALN/CFDA) number through the Grants.gov API, for agency pages that block automated visits. 'replaces_url' stops checking that page, since the ALN watch covers it. Find a program's ALN on its Grants.gov or SAM.gov listing. Grants.gov files ED programs under the base number (84.116 covers RPED, Basic Needs and Open Textbook), so 'match' (a regular expression on the notice title and number) picks out the one program.",
