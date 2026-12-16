@@ -597,5 +597,971 @@
   "97.008|": {},
   "10.855|": {}
  },
- "last_run": "2026-12-16T05:59:42"
+ "last_run": "2026-12-16T13:45:30",
+ "state_listings": {
+  "esbd|https://www.txsmartbuy.gov/esbd-grants": {
+   "174": {
+    "status": "Expired",
+    "due": "12/15/2026",
+    "title": "Commercial Warehouse & Food Distribution Services"
+   },
+   "102": {
+    "status": "Posted",
+    "due": "12/18/2026",
+    "title": "Notice of Loan Fund Availability for Community Centers Energy Efficiency Retrofits for the State Energy Program: Infrastructure and Jobs Act Energy Efficiency Revolving Loan Fund Program"
+   },
+   "182": {
+    "status": "Posted",
+    "due": "3/10/2027",
+    "title": "Fiscal Year 2027 Agricultural Water Conservation Grants"
+   },
+   "176": {
+    "status": "Posted",
+    "due": "5/28/2027",
+    "title": "Career and Technical Student Organization (CTSO) Rural Skills Competitions Pilot"
+   },
+   "169": {
+    "status": "Posted",
+    "due": "12/18/2026",
+    "title": "Adult Education and Literacy (AEL) High School Equivalency Virtual Provider"
+   },
+   "181": {
+    "status": "Posted",
+    "due": "3/1/2027",
+    "title": "Arts Create"
+   },
+   "179": {
+    "status": "Posted",
+    "due": "1/15/2027",
+    "title": "Arts Respond Project - 2nd round"
+   },
+   "177": {
+    "status": "Posted",
+    "due": "2/1/2027",
+    "title": "Arts Respond Performance Support - 3rd quarter"
+   },
+   "178": {
+    "status": "Posted",
+    "due": "5/3/2027",
+    "title": "Arts Respond Performance Support - 4th quarter"
+   },
+   "170": {
+    "status": "Expired",
+    "due": "12/8/2026",
+    "title": "Veterans Network"
+   },
+   "152": {
+    "status": "Expired",
+    "due": "11/18/2026",
+    "title": "Clinical Investigator Award"
+   },
+   "153": {
+    "status": "Expired",
+    "due": "11/18/2026",
+    "title": "Recruitment or Retention of Clinical Trialists Award"
+   },
+   "151": {
+    "status": "Expired",
+    "due": "11/18/2026",
+    "title": "Clinical Trials Network Award"
+   },
+   "150": {
+    "status": "Expired",
+    "due": "11/18/2026",
+    "title": "Texas Regional Training Award"
+   },
+   "148": {
+    "status": "Expired",
+    "due": "11/18/2026",
+    "title": "Catalyst Pilot Research Award"
+   },
+   "147": {
+    "status": "Expired",
+    "due": "11/18/2026",
+    "title": "Core Facility Support Award"
+   },
+   "149": {
+    "status": "Expired",
+    "due": "11/18/2026",
+    "title": "Research Training Award for Workforce Development"
+   },
+   "173": {
+    "status": "Posted",
+    "due": "1/8/2027",
+    "title": "Request for Applications for the Texas Broadband Pole Replacement Program"
+   },
+   "165": {
+    "status": "Expired",
+    "due": "11/9/2026",
+    "title": "Texas Voluntary Marginal Conventional Well Plugging Program (TxMCW)"
+   },
+   "171": {
+    "status": "Posted",
+    "due": "1/6/2027",
+    "title": "Jobs and Education for Texans (JET)"
+   },
+   "156": {
+    "status": "Expired",
+    "due": "10/27/2026",
+    "title": "Externships for Teachers"
+   },
+   "166": {
+    "status": "Posted",
+    "due": "12/29/2026",
+    "title": "Texas Hydrogen Infrastructure, Vehicle, and Equipment Grant Program (THIVE)"
+   },
+   "99": {
+    "status": "Expired",
+    "due": "10/22/2026",
+    "title": "Career Exploration Internship Initiative"
+   },
+   "145": {
+    "status": "Expired",
+    "due": "10/20/2026",
+    "title": "Texas Natural Gas Vehicle Grant Program (TNGVGP)"
+   },
+   "168": {
+    "status": "Posted",
+    "due": "1/20/2027",
+    "title": "Zoonosis Control Animal Friendly Grant Program"
+   },
+   "167": {
+    "status": "Expired",
+    "due": "10/16/2026",
+    "title": "FY 27 Family Place"
+   },
+   "160": {
+    "status": "Expired",
+    "due": "10/9/2026",
+    "title": "DFPS Community-Based Care (CBC) Single Source Continuum Contractor (SSCC) Catchment Areas 7A and 7B"
+   },
+   "164": {
+    "status": "Expired",
+    "due": "10/7/2026",
+    "title": "HIV/Part B Minority AIDS Initiative (MAI) For Dallas HIV Service Delivery Areas (Dallas HSDA)"
+   },
+   "159": {
+    "status": "Expired",
+    "due": "10/6/2026",
+    "title": "Senior Community Service Employment Program (SCSEP)"
+   },
+   "157": {
+    "status": "Expired",
+    "due": "9/30/2026",
+    "title": "Workforce Innovation Fund"
+   },
+   "158": {
+    "status": "Expired",
+    "due": "9/29/2026",
+    "title": "Texas Binational Tuberculosis Program Under the Tuberculosis and Hansen\u2019s Disease Section"
+   },
+   "140": {
+    "status": "Expired",
+    "due": "9/25/2026",
+    "title": "New Technology Implementation Grant Program (NTIG)"
+   },
+   "136": {
+    "status": "Expired",
+    "due": "9/4/2026",
+    "title": "Emissions Reduction Incentive Grants Program (ERIG)"
+   },
+   "122": {
+    "status": "Expired",
+    "due": "8/31/2026",
+    "title": "LoanSTAR Revolving Loan Program"
+   },
+   "144": {
+    "status": "Expired",
+    "due": "8/10/2026",
+    "title": "Deaf and Hard of Hearing Access Services Grant"
+   },
+   "146": {
+    "status": "Posted",
+    "due": "3/12/2027",
+    "title": "Seaport and Rail Yard Areas Emissions Reduction Program (SPRY)"
+   },
+   "137": {
+    "status": "Expired",
+    "due": "8/3/2026",
+    "title": "Arts Respond Performance Support - 1st quarter"
+   },
+   "62": {
+    "status": "Expired",
+    "due": "8/3/2026",
+    "title": "College Credit for Heroes"
+   },
+   "138": {
+    "status": "Expired",
+    "due": "7/15/2026",
+    "title": "Arts Respond Project - 1st round"
+   },
+   "112": {
+    "status": "Expired",
+    "due": "3/18/2026",
+    "title": "Fiscal Year 2026 Agricultural Water Conservation Grants"
+   },
+   "142": {
+    "status": "Posted",
+    "due": "6/21/2027",
+    "title": "Recruitment of Rising Stars (RRS)"
+   },
+   "141": {
+    "status": "Posted",
+    "due": "6/21/2027",
+    "title": "Recruitment of First-Time, Tenure-Track Faculty Members (RFT)"
+   },
+   "143": {
+    "status": "Posted",
+    "due": "6/21/2027",
+    "title": "Recruitment of Established Investigators"
+   },
+   "139": {
+    "status": "Expired",
+    "due": "6/23/2026",
+    "title": "Supporting Career Shifters"
+   },
+   "54": {
+    "status": "Expired",
+    "due": "6/22/2026",
+    "title": "Recruitment of Established Investigators (REI)"
+   },
+   "56": {
+    "status": "Expired",
+    "due": "6/22/2026",
+    "title": "Recruitment of First-Time, Tenure-Track Faculty Members (RFT)"
+   },
+   "55": {
+    "status": "Expired",
+    "due": "6/22/2026",
+    "title": "Recruitment of Rising Stars (RRS)"
+   },
+   "96": {
+    "status": "Expired",
+    "due": "6/15/2026",
+    "title": "Cultural District Project"
+   },
+   "127": {
+    "status": "Expired",
+    "due": "6/10/2026",
+    "title": "Dissemination of CPRIT-Funded Cancer Control Interventions"
+   },
+   "126": {
+    "status": "Expired",
+    "due": "6/10/2026",
+    "title": "Primary Prevention of Cancer"
+   },
+   "125": {
+    "status": "Expired",
+    "due": "6/10/2026",
+    "title": "Cancer Screening and Early Detection"
+   },
+   "135": {
+    "status": "Expired",
+    "due": "5/28/2026",
+    "title": "Rebate Grants Program"
+   },
+   "94": {
+    "status": "Expired",
+    "due": "5/1/2026",
+    "title": "Arts Respond Performance Support - 4th quarter"
+   },
+   "129": {
+    "status": "Expired",
+    "due": "5/1/2026",
+    "title": "32026-00166 Adult Education and Literacy (AEL) Core Provider Section 231 Limited Counties \u2013 Panhandle and Deep East Texas Workforce Development Areas (WDAs) II"
+   },
+   "130": {
+    "status": "Expired",
+    "due": "4/29/2026",
+    "title": "Emerging Nuclear Industries"
+   },
+   "117": {
+    "status": "Expired",
+    "due": "4/28/2026",
+    "title": "Individual Investigator Research Awards for Computational and Systems Biology of Cancer"
+   },
+   "118": {
+    "status": "Expired",
+    "due": "4/28/2026",
+    "title": "Individual Investigator Research Awards for Early-Onset Cancers"
+   },
+   "116": {
+    "status": "Expired",
+    "due": "4/28/2026",
+    "title": "Individual Investigator Research Awards for Clinical Trials"
+   },
+   "114": {
+    "status": "Expired",
+    "due": "4/28/2026",
+    "title": "Individual Investigator Research Awards"
+   },
+   "115": {
+    "status": "Expired",
+    "due": "4/28/2026",
+    "title": "Individual Investigator Research Awards for Cancer in Children and Adolescents"
+   },
+   "113": {
+    "status": "Expired",
+    "due": "4/28/2026",
+    "title": "Individual Investigator Research Awards for Prevention and Early Detection"
+   },
+   "128": {
+    "status": "Expired",
+    "due": "4/23/2026",
+    "title": "RFA 32026-00162 Workforce Readiness Training for Career and Technical Education Students II"
+   },
+   "90": {
+    "status": "Expired",
+    "due": "4/22/2026",
+    "title": "Texas Clean School Bus Program (TCSB)"
+   },
+   "131": {
+    "status": "Expired",
+    "due": "4/16/2026",
+    "title": "SEED Awards for Product Development Research"
+   },
+   "134": {
+    "status": "Expired",
+    "due": "4/16/2026",
+    "title": "Texas New Technologies Company Awards for Product Development Research"
+   },
+   "133": {
+    "status": "Expired",
+    "due": "4/16/2026",
+    "title": "Texas Therapeutics Company Awards for Product Development Research"
+   },
+   "132": {
+    "status": "Expired",
+    "due": "4/16/2026",
+    "title": "Texas Diagnostic and Devices Company Awards for Product Development Research"
+   },
+   "124": {
+    "status": "Expired",
+    "due": "3/23/2026",
+    "title": "FY27 Texas Reads"
+   },
+   "97": {
+    "status": "Expired",
+    "due": "3/17/2026",
+    "title": "Community Youth Development"
+   },
+   "123": {
+    "status": "Expired",
+    "due": "3/10/2026",
+    "title": "RFA 32026-00153 Texas Internship Initiative (TII)"
+   },
+   "87": {
+    "status": "Expired",
+    "due": "3/6/2026",
+    "title": "Light-Duty Motor Vehicle Purchase or Lease Incentive Program (LDPLIP)"
+   },
+   "121": {
+    "status": "Expired",
+    "due": "3/6/2026",
+    "title": "Dual Credit-Equipment Only"
+   },
+   "104": {
+    "status": "Expired",
+    "due": "3/3/2026",
+    "title": "Notice of Fund Availability and Request for Applications for the Texas Opioid Abatement Fund Council Community-Based Opioid Recovery Effort (Core) Multi-Year Grant Program"
+   },
+   "98": {
+    "status": "Expired",
+    "due": "2/23/2026",
+    "title": "Nutrition Incentive Program Project"
+   },
+   "85": {
+    "status": "Expired",
+    "due": "11/6/2025",
+    "title": "Adult Education and Literacy (AEL) Core Provider Section 231 Limited Counties \u2013 Panhandle and Deep East Texas Workforce Development Areas (WDAs)"
+   },
+   "106": {
+    "status": "Expired",
+    "due": "2/13/2026",
+    "title": "32026-00035 Building Construction Trades"
+   },
+   "109": {
+    "status": "Expired",
+    "due": "2/9/2026",
+    "title": "FY 27 Special Projects"
+   },
+   "111": {
+    "status": "Expired",
+    "due": "2/9/2026",
+    "title": "FY 27 TexTreasures"
+   },
+   "119": {
+    "status": "Expired",
+    "due": "2/4/2026",
+    "title": "Supplemental Awards for Product Development Research"
+   },
+   "93": {
+    "status": "Expired",
+    "due": "2/2/2026",
+    "title": "Arts Respond Performance Support - 3rd quarter"
+   },
+   "103": {
+    "status": "Expired",
+    "due": "1/29/2026",
+    "title": "Early Childhood Professional Development Scholarships"
+   },
+   "101": {
+    "status": "Expired",
+    "due": "1/29/2026",
+    "title": "32026-00082 Veterans Workforce Outreach"
+   },
+   "107": {
+    "status": "Expired",
+    "due": "1/22/2026",
+    "title": "Specialty Crop Block Grant"
+   },
+   "88": {
+    "status": "Expired",
+    "due": "1/20/2026",
+    "title": "Alternative Fueling Facilities Program (AFFP)"
+   },
+   "95": {
+    "status": "Expired",
+    "due": "1/15/2026",
+    "title": "Arts Respond Project - 2nd round"
+   },
+   "91": {
+    "status": "Expired",
+    "due": "1/13/2026",
+    "title": "Jobs and Education for Texans (JET)"
+   },
+   "105": {
+    "status": "Expired",
+    "due": "12/29/2025",
+    "title": "Local Government Preparation for Major Events Grant"
+   },
+   "100": {
+    "status": "Expired",
+    "due": "12/23/2025",
+    "title": "Foster Youth Internship"
+   },
+   "92": {
+    "status": "Expired",
+    "due": "12/17/2025",
+    "title": "RFA 32026-00037 Transitioning Veterans to Apprenticeship"
+   },
+   "64": {
+    "status": "Expired",
+    "due": "12/2/2025",
+    "title": "Core Facility Support Awards (Competitive Renewal)"
+   },
+   "65": {
+    "status": "Expired",
+    "due": "12/2/2025",
+    "title": "High-Impact/High-Risk Research Awards"
+   },
+   "69": {
+    "status": "Expired",
+    "due": "12/2/2025",
+    "title": "Recruitment or Retention of Clinical Trialists Award NEW"
+   },
+   "68": {
+    "status": "Expired",
+    "due": "12/2/2025",
+    "title": "Rural Oncology Trials Accelerator Award NEW"
+   },
+   "67": {
+    "status": "Expired",
+    "due": "12/2/2025",
+    "title": "Multi-Investigator Research Awards for Childhood, or Adolescent and Young Adult Cancer Survivorship- NEW"
+   },
+   "66": {
+    "status": "Expired",
+    "due": "12/2/2025",
+    "title": "Research Training Awards for Workforce Development (Competitive Renewal)"
+   },
+   "86": {
+    "status": "Expired",
+    "due": "11/21/2025",
+    "title": "Adult Education and Literacy Professional Development Center"
+   },
+   "76": {
+    "status": "Expired",
+    "due": "11/20/2025",
+    "title": "Request for Applications for the Texas Middle Mile Program"
+   },
+   "89": {
+    "status": "Expired",
+    "due": "11/14/2025",
+    "title": "Border Economic Development Grant"
+   },
+   "70": {
+    "status": "Expired",
+    "due": "8/22/2025",
+    "title": "Surplus Agriculture Products Grant Program Serving Low Income Students"
+   },
+   "77": {
+    "status": "Expired",
+    "due": "10/31/2025",
+    "title": "Texas Internship Initiative"
+   },
+   "79": {
+    "status": "Expired",
+    "due": "10/28/2025",
+    "title": "Distance Education Professional Development Center (DEPDC)"
+   },
+   "75": {
+    "status": "Expired",
+    "due": "10/16/2025",
+    "title": "Texas Opioid Abatement Fund Council Targeted Strategy Grant: Recovery Housing Expansion"
+   },
+   "84": {
+    "status": "Expired",
+    "due": "10/15/2025",
+    "title": "General Agricultural Development Grant Program - Tarrant Food Bank"
+   },
+   "83": {
+    "status": "Expired",
+    "due": "10/15/2025",
+    "title": "General Agricultural Development Grant Program - El Paso Food Bank"
+   },
+   "82": {
+    "status": "Expired",
+    "due": "10/15/2025",
+    "title": "Boll Weevil Eradication Grant Program"
+   },
+   "81": {
+    "status": "Expired",
+    "due": "10/15/2025",
+    "title": "TEXANS FEEDING TEXANS: SURPLUS AGRICULTURAL PRODUCTS GRANT PROGRAM"
+   },
+   "72": {
+    "status": "Expired",
+    "due": "10/15/2025",
+    "title": "Workforce Readiness Training for Career and Technical Education Students"
+   },
+   "74": {
+    "status": "Expired",
+    "due": "10/3/2025",
+    "title": "Rural and Community Hospitals Interior and Exterior LED Lighting Retrofits"
+   },
+   "71": {
+    "status": "Expired",
+    "due": "9/25/2025",
+    "title": "Early Learning Intervention Training and Education"
+   },
+   "73": {
+    "status": "Expired",
+    "due": "9/19/2025",
+    "title": "Public ISD Interior and Exterior LED Lighting Retrofits for the State Energy Conservation Office IIJA School Program"
+   },
+   "78": {
+    "status": "Expired",
+    "due": "9/16/2025",
+    "title": "Community Services Infrastructure Grant"
+   },
+   "51": {
+    "status": "Expired",
+    "due": "6/5/2025",
+    "title": "Texas On-Site Sewage Facility Research Grant Program (TORGP)"
+   },
+   "50": {
+    "status": "Expired",
+    "due": "6/5/2025",
+    "title": "Texas On-Site Sewage Facility Research Grant Program (TORGP)"
+   },
+   "49": {
+    "status": "Expired",
+    "due": "6/5/2025",
+    "title": "Texas On-Site Sewage Facility Research Grant Program (TORGP)"
+   },
+   "48": {
+    "status": "Expired",
+    "due": "6/5/2025",
+    "title": "Texas On-Site Sewage Facility Research Grant Program (TORGP)"
+   },
+   "63": {
+    "status": "Expired",
+    "due": "9/9/2025",
+    "title": "Externships for Texas"
+   },
+   "58": {
+    "status": "Expired",
+    "due": "9/1/2025",
+    "title": "Texas Financial Education Endowment"
+   },
+   "60": {
+    "status": "Expired",
+    "due": "8/14/2025",
+    "title": "Three-Share Premium Assistance Program"
+   },
+   "57": {
+    "status": "Expired",
+    "due": "7/31/2025",
+    "title": "Building the Texas Broadband Workforce Grant Program"
+   },
+   "59": {
+    "status": "Expired",
+    "due": "7/22/2025",
+    "title": "Request for Applications for the Texas Broadband Equity, Access, and Deployment (BEAD) Program for the Texas Broadband Development Office (BDO)"
+   },
+   "53": {
+    "status": "Expired",
+    "due": "7/2/2025",
+    "title": "Three-Share Premium Assistance Program"
+   },
+   "52": {
+    "status": "Expired",
+    "due": "6/18/2025",
+    "title": "Notice of Funding Availability and Request for Applications for the Texas Low Earth Orbit (LEO) Satellite Broadband Program"
+   },
+   "36": {
+    "status": "Expired",
+    "due": "6/11/2025",
+    "title": "Dissemination of CPRIT-Funded Cancer Control Interventions"
+   },
+   "35": {
+    "status": "Expired",
+    "due": "6/11/2025",
+    "title": "Primary Prevention of Cancer"
+   },
+   "34": {
+    "status": "Expired",
+    "due": "6/11/2025",
+    "title": "Cancer Screening and Early Detection"
+   },
+   "47": {
+    "status": "Expired",
+    "due": "6/10/2025",
+    "title": "AEL Healthcare Initiative for Internationally Trained Professionals"
+   },
+   "41": {
+    "status": "Expired",
+    "due": "5/16/2025",
+    "title": "Specialized Telecommunications Assistance Program (STAP) Outreach and Training Services"
+   },
+   "26": {
+    "status": "Expired",
+    "due": "5/6/2025",
+    "title": "Individual Investigator Research Awards for Cancer in Children and Adolescents"
+   },
+   "27": {
+    "status": "Expired",
+    "due": "5/6/2025",
+    "title": "Individual Investigator Research Awards"
+   },
+   "25": {
+    "status": "Expired",
+    "due": "5/6/2025",
+    "title": "Individual Investigator Research Awards for Computational and Systems Biology of Cancer"
+   },
+   "24": {
+    "status": "Expired",
+    "due": "5/6/2025",
+    "title": "Individual Investigator Research Awards for Clinical Trials"
+   },
+   "23": {
+    "status": "Expired",
+    "due": "5/6/2025",
+    "title": "Individual Investigator Research Awards for Early-Onset Cancers"
+   },
+   "22": {
+    "status": "Expired",
+    "due": "5/6/2025",
+    "title": "Individual Investigator Research Awards for Prevention and Early Detection"
+   },
+   "40": {
+    "status": "Expired",
+    "due": "5/6/2025",
+    "title": "Building Construction Trades"
+   },
+   "39": {
+    "status": "Expired",
+    "due": "5/6/2025",
+    "title": "Dual Credit and Career Technical Education - Equipment Only Grant"
+   },
+   "46": {
+    "status": "Expired",
+    "due": "5/2/2025",
+    "title": "FY2025 Texas Holocaust, Genocide, and Antisemitism Advisory Commission Grant Program"
+   },
+   "19": {
+    "status": "Expired",
+    "due": "4/24/2025",
+    "title": "Recruitment of First-Time, Tenure-Track Faculty Members (RFT)"
+   },
+   "18": {
+    "status": "Expired",
+    "due": "4/24/2025",
+    "title": "Recruitment of Rising Stars (RRS)"
+   },
+   "17": {
+    "status": "Expired",
+    "due": "4/24/2025",
+    "title": "Recruitment of Established Investigators (REI)"
+   },
+   "42": {
+    "status": "Expired",
+    "due": "4/17/2025",
+    "title": "Texas Therapeutics Company Awards for Product Development Research"
+   },
+   "43": {
+    "status": "Expired",
+    "due": "4/17/2025",
+    "title": "SEED Awards for Product Development Research"
+   },
+   "45": {
+    "status": "Expired",
+    "due": "4/17/2025",
+    "title": "Texas New Technologies Company Awards for Product Development Research"
+   },
+   "44": {
+    "status": "Expired",
+    "due": "4/17/2025",
+    "title": "Texas Diagnostic and Devices Company Awards for Product Development Research"
+   },
+   "30": {
+    "status": "Expired",
+    "due": "3/26/2025",
+    "title": "Esports"
+   },
+   "33": {
+    "status": "Expired",
+    "due": "3/25/2025",
+    "title": "Building Capacity in Healthcare Fields"
+   },
+   "31": {
+    "status": "Expired",
+    "due": "3/24/2025",
+    "title": "Children's Autism Program"
+   },
+   "29": {
+    "status": "Expired",
+    "due": "3/21/2025",
+    "title": "Texas Clean Fleet Program (TCFP)"
+   },
+   "20": {
+    "status": "Expired",
+    "due": "3/12/2025",
+    "title": "Building Capacity in Healthcare Fields"
+   },
+   "28": {
+    "status": "Expired",
+    "due": "3/5/2025",
+    "title": "Epilepsy Services Grant Program"
+   },
+   "21": {
+    "status": "Expired",
+    "due": "2/28/2025",
+    "title": "Texas General Land Office Coastal Resources-Oil Spill Prevention and Response Request for Applications"
+   },
+   "16": {
+    "status": "Expired",
+    "due": "2/26/2025",
+    "title": "Family Violence Program (FVP) Shelter and Nonresidential Services"
+   },
+   "8": {
+    "status": "Expired",
+    "due": "2/14/2025",
+    "title": "Texas Volkswagen Environmental Mitigation Program (TxVEMP) Ferry, Tug, and Switcher Grants"
+   },
+   "7": {
+    "status": "Expired",
+    "due": "2/14/2025",
+    "title": "Emissions Reduction Incentive Grants Program (ERIG)"
+   },
+   "10": {
+    "status": "Expired",
+    "due": "2/5/2025",
+    "title": "Governmental Alternative Fuel Fleet Grant Program (GAFF)"
+   },
+   "14": {
+    "status": "Expired",
+    "due": "2/5/2025",
+    "title": "Apprenticeship Texas"
+   },
+   "13": {
+    "status": "Expired",
+    "due": "2/3/2025",
+    "title": "Arts Respond Performance Support"
+   },
+   "12": {
+    "status": "Expired",
+    "due": "1/29/2025",
+    "title": "Jobs and Education for Texans (JET)"
+   },
+   "11": {
+    "status": "Expired",
+    "due": "1/24/2025",
+    "title": "Career Pathway Professional Development Center (CPPDC)"
+   }
+  },
+  "nysfs|https://esupplier.sfs.ny.gov/psp/fscm/SUPPLIER/ERP/c/NY_SUPPUB_FL.AUC_RESP_INQ_AUC.GBL": {
+   "FPIG20": {
+    "status": "Available",
+    "due": "06/01/2027",
+    "title": "Round 20 Farmland Protection Implementation Grants"
+   },
+   "MANRRS27": {
+    "status": "Advertised Only - Not in SFS",
+    "due": "05/14/2027",
+    "title": "RFA0428 Collegiate and University MANRRS- FY26-27"
+   },
+   "RSFI26": {
+    "status": "Available",
+    "due": "01/22/2027",
+    "title": "Regional School Food Infrastructure Grant Program"
+   },
+   "RFA 1269": {
+    "status": "Advertised Only - Not in SFS",
+    "due": "02/04/2027",
+    "title": "RFA 1269 Intensive Short-Term Stabilization Resid."
+   },
+   "SOI 1272": {
+    "status": "Advertised Only - Not in SFS",
+    "due": "01/08/2027",
+    "title": "SOI 1272 NY Kicks for ESD Capital Grant Awardees"
+   },
+   "SOI 1290": {
+    "status": "Advertised Only - Not in SFS",
+    "due": "01/08/2027",
+    "title": "SOI 1290 NY Kicks for Not-for-Profits"
+   },
+   "CDD-GST-27": {
+    "status": "Advertised Only - Not in SFS",
+    "due": "12/18/2026",
+    "title": "Grief Support Toolkit for People with Developmenta"
+   },
+   "CFCR4": {
+    "status": "Available",
+    "due": "01/29/2027",
+    "title": "Community Forest Conservation Round 4"
+   },
+   "FRI 2026": {
+    "status": "Available",
+    "due": "11/02/2028",
+    "title": "Food Recovery Initiatives Grant Program - 2026"
+   },
+   "FSR 2026": {
+    "status": "Available",
+    "due": "11/02/2028",
+    "title": "FSR 2026 Grant Program"
+   },
+   "HRE50 2026": {
+    "status": "Available",
+    "due": "12/17/2026",
+    "title": "HRE Round 50 Tributary Restoration and Resiliency"
+   },
+   "HRER49": {
+    "status": "Available",
+    "due": "12/17/2026",
+    "title": "HRE Round 49 River Access"
+   },
+   "HRER51": {
+    "status": "Available",
+    "due": "12/17/2026",
+    "title": "HRE Round 51 Local Stewardship Planning"
+   },
+   "HRER52": {
+    "status": "Available",
+    "due": "12/17/2026",
+    "title": "HRE Round 52 Grants for River Education"
+   },
+   "MWRR 2024": {
+    "status": "Available",
+    "due": "11/01/2027",
+    "title": "Municipal Waste Reduction and Rcycling. Prgrm. 24"
+   },
+   "REUSE 2026": {
+    "status": "Available",
+    "due": "04/14/2027",
+    "title": "Reuse and Repair Initiatives 2026"
+   },
+   "DWFRFA2028": {
+    "status": "Advertised Only - Not in SFS",
+    "due": "09/28/2028",
+    "title": "Drinking Water Fluoridation RFA"
+   },
+   "ISHRSB1-27": {
+    "status": "Available",
+    "due": "01/06/2027",
+    "title": "RFA # 20849 / SFS # ISHRSB1-27"
+   },
+   "NANY3": {
+    "status": "Advertised Only - Not in SFS",
+    "due": "01/13/2027",
+    "title": "SOI #20836 - Nurses Across New York Loan Repayment"
+   },
+   "EVT0000007": {
+    "status": "Available",
+    "due": "01/13/2027",
+    "title": "Criminal Wage Theft Investigations (CWTI) Grant"
+   },
+   "OSH T E": {
+    "status": "Available",
+    "due": "01/08/2027",
+    "title": "OSH T E 2027-2028"
+   },
+   "EVT0000012": {
+    "status": "Advertised Only - Not in SFS",
+    "due": "01/19/2027",
+    "title": "RFA ATL-26019 - PMHAG"
+   },
+   "MH253021": {
+    "status": "Available",
+    "due": "12/29/2026",
+    "title": "Crisis Stabilization Centers"
+   },
+   "MH263039": {
+    "status": "Available",
+    "due": "12/16/2026",
+    "title": "Safe Option Support (SOS) Program: Overnight Teams"
+   },
+   "MH263040": {
+    "status": "Available",
+    "due": "12/16/2026",
+    "title": "Safe Option Support (SOS) Program: CTI Teams"
+   },
+   "MH263041": {
+    "status": "Available",
+    "due": "12/17/2026",
+    "title": "Teen Mental Health First Aid for All Tenth Graders"
+   },
+   "MH263042": {
+    "status": "Available",
+    "due": "01/21/2027",
+    "title": "Trauma-Informed Afterschool Program Latine Girls"
+   },
+   "MH263043": {
+    "status": "Available",
+    "due": "02/02/2027",
+    "title": "HealthySteps 2026 EXPANSION Round Two"
+   },
+   "OPDFSS2675": {
+    "status": "Advertised Only - Not in SFS",
+    "due": "01/05/2027",
+    "title": "FSS RFA 2027 Region 5"
+   },
+   "MHEDU27": {
+    "status": "Available",
+    "due": "01/15/2027",
+    "title": "NYS Maritime Heritage 2027 Education"
+   },
+   "MHPRES27": {
+    "status": "Available",
+    "due": "01/15/2027",
+    "title": "NYS Maritime Heritage 2027 Preservation"
+   },
+   "ZBGACAP26": {
+    "status": "Available",
+    "due": "03/05/2027",
+    "title": "ZBGA Capital Grant Program - FY 2026-27"
+   },
+   "BOS-HMIS27": {
+    "status": "Available",
+    "due": "01/07/2027",
+    "title": "BOS-HMIS27"
+   },
+   "VENTURE_VI": {
+    "status": "Available",
+    "due": "07/22/2030",
+    "title": "Venture VI Program for SNAP Participants"
+   }
+  }
+ }
 }
