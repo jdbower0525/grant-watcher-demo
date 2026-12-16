@@ -561,6 +561,8 @@
   "364392",
   "364395",
   "364411",
+  "364424",
+  "364426",
   "45810",
   "45812"
  ],
@@ -573,7 +575,13 @@
   "84.116|basic needs|84\\.?116N": {},
   "84.116|rural postsecondary|RPED|84\\.?116W": {},
   "84.116|open textbook|84\\.?116T": {},
-  "84.047|upward bound|84\\.?047A": {},
+  "84.047|upward bound|84\\.?047A": {
+   "364426": {
+    "number": "ED-GRANT-27-014",
+    "status": "posted",
+    "closeDate": "02/01/2027"
+   }
+  },
   "84.066|": {},
   "84.335|": {},
   "16.525|": {},
@@ -597,7 +605,7 @@
   "97.008|": {},
   "10.855|": {}
  },
- "last_run": "2026-12-16T13:45:30",
+ "last_run": "2026-12-16T21:10:08",
  "state_listings": {
   "esbd|https://www.txsmartbuy.gov/esbd-grants": {
    "174": {
@@ -1504,18 +1512,8 @@
    },
    "MH253021": {
     "status": "Available",
-    "due": "12/29/2026",
+    "due": "01/12/2027",
     "title": "Crisis Stabilization Centers"
-   },
-   "MH263039": {
-    "status": "Available",
-    "due": "12/16/2026",
-    "title": "Safe Option Support (SOS) Program: Overnight Teams"
-   },
-   "MH263040": {
-    "status": "Available",
-    "due": "12/16/2026",
-    "title": "Safe Option Support (SOS) Program: CTI Teams"
    },
    "MH263041": {
     "status": "Available",
@@ -1561,6 +1559,16 @@
     "status": "Available",
     "due": "07/22/2030",
     "title": "Venture VI Program for SNAP Participants"
+   },
+   "MH263039": {
+    "status": "Available",
+    "due": "12/16/2026",
+    "title": "Safe Option Support (SOS) Program: Overnight Teams"
+   },
+   "MH263040": {
+    "status": "Available",
+    "due": "12/16/2026",
+    "title": "Safe Option Support (SOS) Program: CTI Teams"
    }
   }
  }
