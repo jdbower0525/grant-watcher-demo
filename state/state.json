@@ -431,6 +431,8 @@
   "363512",
   "363516",
   "363519",
+  "363523",
+  "363532",
   "363533",
   "363546",
   "363555",
@@ -605,9 +607,24 @@
   "97.008|": {},
   "10.855|": {}
  },
- "last_run": "2026-12-16T21:10:08",
+ "last_run": "2026-12-17T17:57:50",
  "state_listings": {
   "esbd|https://www.txsmartbuy.gov/esbd-grants": {
+   "169": {
+    "status": "Posted",
+    "due": "1/13/2027",
+    "title": "Adult Education and Literacy (AEL) High School Equivalency Virtual Provider"
+   },
+   "184": {
+    "status": "Posted",
+    "due": "2/1/2027",
+    "title": "FY 2028 TexTreasures Original"
+   },
+   "183": {
+    "status": "Posted",
+    "due": "2/1/2027",
+    "title": "FY 2028 TexTreasures Basic"
+   },
    "174": {
     "status": "Expired",
     "due": "12/15/2026",
@@ -627,11 +644,6 @@
     "status": "Posted",
     "due": "5/28/2027",
     "title": "Career and Technical Student Organization (CTSO) Rural Skills Competitions Pilot"
-   },
-   "169": {
-    "status": "Posted",
-    "due": "12/18/2026",
-    "title": "Adult Education and Literacy (AEL) High School Equivalency Virtual Provider"
    },
    "181": {
     "status": "Posted",
@@ -1495,6 +1507,11 @@
     "due": "01/13/2027",
     "title": "SOI #20836 - Nurses Across New York Loan Repayment"
    },
+   "SHH2027": {
+    "status": "Available",
+    "due": "02/09/2027",
+    "title": "RFA #20898: Sexual Health Hotline"
+   },
    "EVT0000007": {
     "status": "Available",
     "due": "01/13/2027",
@@ -1534,6 +1551,11 @@
     "status": "Advertised Only - Not in SFS",
     "due": "01/05/2027",
     "title": "FSS RFA 2027 Region 5"
+   },
+   "OPDFSS2691": {
+    "status": "Advertised Only - Not in SFS",
+    "due": "02/02/2027",
+    "title": "FSS RFA 2027 Region 1"
    },
    "MHEDU27": {
     "status": "Available",
