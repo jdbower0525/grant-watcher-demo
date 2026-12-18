@@ -565,6 +565,13 @@
   "364411",
   "364424",
   "364426",
+  "364431",
+  "364434",
+  "364435",
+  "364440",
+  "364451",
+  "364452",
+  "364455",
   "45810",
   "45812"
  ],
@@ -607,9 +614,19 @@
   "97.008|": {},
   "10.855|": {}
  },
- "last_run": "2026-12-17T17:57:50",
+ "last_run": "2026-12-18T17:45:29",
  "state_listings": {
   "esbd|https://www.txsmartbuy.gov/esbd-grants": {
+   "186": {
+    "status": "Posted",
+    "due": "2/1/2027",
+    "title": "FY 28 Special Projects"
+   },
+   "102": {
+    "status": "Posted",
+    "due": "12/18/2026",
+    "title": "Notice of Loan Fund Availability for Community Centers Energy Efficiency Retrofits for the State Energy Program: Infrastructure and Jobs Act Energy Efficiency Revolving Loan Fund Program"
+   },
    "169": {
     "status": "Posted",
     "due": "1/13/2027",
@@ -629,11 +646,6 @@
     "status": "Expired",
     "due": "12/15/2026",
     "title": "Commercial Warehouse & Food Distribution Services"
-   },
-   "102": {
-    "status": "Posted",
-    "due": "12/18/2026",
-    "title": "Notice of Loan Fund Availability for Community Centers Energy Efficiency Retrofits for the State Energy Program: Infrastructure and Jobs Act Energy Efficiency Revolving Loan Fund Program"
    },
    "182": {
     "status": "Posted",
@@ -1462,26 +1474,6 @@
     "due": "11/02/2028",
     "title": "FSR 2026 Grant Program"
    },
-   "HRE50 2026": {
-    "status": "Available",
-    "due": "12/17/2026",
-    "title": "HRE Round 50 Tributary Restoration and Resiliency"
-   },
-   "HRER49": {
-    "status": "Available",
-    "due": "12/17/2026",
-    "title": "HRE Round 49 River Access"
-   },
-   "HRER51": {
-    "status": "Available",
-    "due": "12/17/2026",
-    "title": "HRE Round 51 Local Stewardship Planning"
-   },
-   "HRER52": {
-    "status": "Available",
-    "due": "12/17/2026",
-    "title": "HRE Round 52 Grants for River Education"
-   },
    "MWRR 2024": {
     "status": "Available",
     "due": "11/01/2027",
@@ -1532,11 +1524,6 @@
     "due": "01/12/2027",
     "title": "Crisis Stabilization Centers"
    },
-   "MH263041": {
-    "status": "Available",
-    "due": "12/17/2026",
-    "title": "Teen Mental Health First Aid for All Tenth Graders"
-   },
    "MH263042": {
     "status": "Available",
     "due": "01/21/2027",
@@ -1581,6 +1568,31 @@
     "status": "Available",
     "due": "07/22/2030",
     "title": "Venture VI Program for SNAP Participants"
+   },
+   "HRE50 2026": {
+    "status": "Available",
+    "due": "12/17/2026",
+    "title": "HRE Round 50 Tributary Restoration and Resiliency"
+   },
+   "HRER49": {
+    "status": "Available",
+    "due": "12/17/2026",
+    "title": "HRE Round 49 River Access"
+   },
+   "HRER51": {
+    "status": "Available",
+    "due": "12/17/2026",
+    "title": "HRE Round 51 Local Stewardship Planning"
+   },
+   "HRER52": {
+    "status": "Available",
+    "due": "12/17/2026",
+    "title": "HRE Round 52 Grants for River Education"
+   },
+   "MH263041": {
+    "status": "Available",
+    "due": "12/17/2026",
+    "title": "Teen Mental Health First Aid for All Tenth Graders"
    },
    "MH263039": {
     "status": "Available",
