@@ -572,6 +572,7 @@
   "364451",
   "364452",
   "364455",
+  "364458",
   "45810",
   "45812"
  ],
@@ -614,18 +615,18 @@
   "97.008|": {},
   "10.855|": {}
  },
- "last_run": "2026-12-18T17:45:29",
+ "last_run": "2026-12-19T17:10:40",
  "state_listings": {
   "esbd|https://www.txsmartbuy.gov/esbd-grants": {
+   "102": {
+    "status": "Expired",
+    "due": "12/18/2026",
+    "title": "Notice of Loan Fund Availability for Community Centers Energy Efficiency Retrofits for the State Energy Program: Infrastructure and Jobs Act Energy Efficiency Revolving Loan Fund Program"
+   },
    "186": {
     "status": "Posted",
     "due": "2/1/2027",
     "title": "FY 28 Special Projects"
-   },
-   "102": {
-    "status": "Posted",
-    "due": "12/18/2026",
-    "title": "Notice of Loan Fund Availability for Community Centers Energy Efficiency Retrofits for the State Energy Program: Infrastructure and Jobs Act Energy Efficiency Revolving Loan Fund Program"
    },
    "169": {
     "status": "Posted",
@@ -1424,6 +1425,11 @@
    }
   },
   "nysfs|https://esupplier.sfs.ny.gov/psp/fscm/SUPPLIER/ERP/c/NY_SUPPUB_FL.AUC_RESP_INQ_AUC.GBL": {
+   "EVT0000004": {
+    "status": "Advertised Only - Not in SFS",
+    "due": "01/15/2027",
+    "title": "Apple Marketing Order RFP0427"
+   },
    "FPIG20": {
     "status": "Available",
     "due": "06/01/2027",
@@ -1453,11 +1459,6 @@
     "status": "Advertised Only - Not in SFS",
     "due": "01/08/2027",
     "title": "SOI 1290 NY Kicks for Not-for-Profits"
-   },
-   "CDD-GST-27": {
-    "status": "Advertised Only - Not in SFS",
-    "due": "12/18/2026",
-    "title": "Grief Support Toolkit for People with Developmenta"
    },
    "CFCR4": {
     "status": "Available",
@@ -1568,6 +1569,11 @@
     "status": "Available",
     "due": "07/22/2030",
     "title": "Venture VI Program for SNAP Participants"
+   },
+   "CDD-GST-27": {
+    "status": "Advertised Only - Not in SFS",
+    "due": "12/18/2026",
+    "title": "Grief Support Toolkit for People with Developmenta"
    },
    "HRE50 2026": {
     "status": "Available",
