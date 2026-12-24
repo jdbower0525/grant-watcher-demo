@@ -279,6 +279,7 @@
   "360675",
   "360869",
   "360873",
+  "360882",
   "360883",
   "360894",
   "360906",
@@ -619,9 +620,19 @@
   "97.008|": {},
   "10.855|": {}
  },
- "last_run": "2026-12-23T19:05:13",
+ "last_run": "2026-12-24T18:51:54",
  "state_listings": {
   "esbd|https://www.txsmartbuy.gov/esbd-grants": {
+   "175": {
+    "status": "Posted",
+    "due": "2/2/2027",
+    "title": "Youth Science, Technology, Engineering, and Mathematics (STEM)"
+   },
+   "172": {
+    "status": "Posted",
+    "due": "1/8/2027",
+    "title": "Artificial Intelligence (AI) Innovation Grant"
+   },
    "166": {
     "status": "Posted",
     "due": "1/28/2027",
