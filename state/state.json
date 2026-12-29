@@ -622,7 +622,7 @@
   "97.008|": {},
   "10.855|": {}
  },
- "last_run": "2026-12-28T22:36:58",
+ "last_run": "2026-12-29T20:04:27",
  "state_listings": {
   "esbd|https://www.txsmartbuy.gov/esbd-grants": {
    "175": {
@@ -1516,6 +1516,11 @@
     "status": "Advertised Only - Not in SFS",
     "due": "01/13/2027",
     "title": "SOI #20836 - Nurses Across New York Loan Repayment"
+   },
+   "RCHSVS27R": {
+    "status": "Available",
+    "due": "02/17/2027",
+    "title": "#20911 NYS Rsrc Cntr for Hosp Sexual Violence Svcs"
    },
    "SHH2027": {
     "status": "Available",
