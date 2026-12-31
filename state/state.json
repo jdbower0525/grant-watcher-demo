@@ -622,7 +622,7 @@
   "97.008|": {},
   "10.855|": {}
  },
- "last_run": "2026-12-30T23:57:33",
+ "last_run": "2026-12-31T19:56:43",
  "state_listings": {
   "esbd|https://www.txsmartbuy.gov/esbd-grants": {
    "171": {
@@ -1586,6 +1586,11 @@
     "status": "Available",
     "due": "01/15/2027",
     "title": "NYS Maritime Heritage 2027 Preservation"
+   },
+   "RTPED27": {
+    "status": "Available",
+    "due": "03/01/2027",
+    "title": "Trails Education Funding"
    },
    "ZBGACAP26": {
     "status": "Available",
